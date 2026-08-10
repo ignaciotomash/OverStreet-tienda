@@ -28,12 +28,12 @@ export default function AdminTabs() {
 
   return (
     <div className="mt-8">
-      <div className="flex gap-1 border-b border-black/10">
+      <div className="subcat-scroll gap-1 border-b border-black/10">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`${mono.className} relative px-5 py-3 text-xs uppercase tracking-[0.15em] transition-colors ${
+            className={`${mono.className} relative shrink-0 px-5 py-3 text-xs uppercase tracking-[0.15em] transition-colors ${
               activeTab === tab.id
                 ? 'text-black'
                 : 'text-black/50 hover:text-black/70'

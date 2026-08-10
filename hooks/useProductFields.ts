@@ -26,8 +26,10 @@ export function useProductFields(categoriaInicial: Categoria = 'indumentaria', s
 
   const stockUnidades = useMemo(() => {
     if (categoria === 'indumentaria') {
+      const algunTalleConStock = talles.some((t) => t.stock !== undefined);
+      if (!algunTalleConStock) return '';
       const total = talles.reduce((sum, t) => sum + (t.stock ?? 0), 0);
-      return total > 0 ? String(total) : '';
+      return String(total);
     }
     return stockUnidadesManual;
   }, [categoria, talles, stockUnidadesManual]);

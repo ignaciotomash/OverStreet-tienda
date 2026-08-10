@@ -1,4 +1,5 @@
 import {ClerkProvider} from "@clerk/nextjs";
+import { esES } from "@clerk/localizations";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Providers from "@/components/cliente/Providers";
@@ -26,11 +27,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ClerkProvider>
+        <ClerkProvider localization={esES}>
           <Providers>{children}</Providers>
         </ClerkProvider>
       </body>
