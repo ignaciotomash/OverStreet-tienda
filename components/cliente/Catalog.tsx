@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { mono } from '@/lib/fonts';
 import { getSubcategoriasCompletas, type Categoria, type Producto } from '@/lib/products';
 import Reveal from './Reveal';
@@ -21,12 +21,35 @@ export default function Catalog({ categoria, subcategoriaInicial, onChangeCatego
   const [subcategoria, setSubcategoria] = useState<string>(TODOS);
   const [busqueda, setBusqueda] = useState('');
   const [orden, setOrden] = useState<Orden>('recientes');
+  const subcatScrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   useEffect(() => {
     setSubcategoria(subcategoriaInicial ?? TODOS);
     setBusqueda('');
   }, [categoria, subcategoriaInicial]);
   const subcategorias = getSubcategoriasCompletas(categoria, productos);
+
+  useEffect(() => {
+    const el = subcatScrollRef.current;
+    if (!el) return;
+
+    const actualizarScrollState = () => {
+      setCanScrollLeft(el.scrollLeft > 2);
+      setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    };
+
+    actualizarScrollState();
+    el.addEventListener('scroll', actualizarScrollState);
+    const resizeObserver = new ResizeObserver(actualizarScrollState);
+    resizeObserver.observe(el);
+
+    return () => {
+      el.removeEventListener('scroll', actualizarScrollState);
+      resizeObserver.disconnect();
+    };
+  }, [subcategorias]);
 
   const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const busquedaNorm = normalizar(busqueda);
@@ -111,37 +134,45 @@ export default function Catalog({ categoria, subcategoriaInicial, onChangeCatego
 
       <Reveal delay={40}>
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" role="group" aria-label="Filtrar por subcategoría">
-          <div className="subcat-scroll">
-            <button
-              onClick={() => setSubcategoria(TODOS)}
-              aria-pressed={subcategoria === TODOS}
-              className={`${mono.className} border px-3 py-1.5 text-xs uppercase tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
-                subcategoria === TODOS
-                  ? 'border-black bg-black text-white'
-                  : 'border-black/30 text-black/60 hover:border-black hover:text-black'
-              }`}
-            >
-              Todos
-            </button>
-            {subcategorias.filter((sub) => sub.value !== 'todos').map((sub) => (
+          <div className="relative sm:min-w-0 sm:flex-1">
+            <div ref={subcatScrollRef} className="subcat-scroll subcat-scroll--visible">
               <button
-                key={sub.value}
-                onClick={() => setSubcategoria(sub.value)}
-                aria-pressed={subcategoria === sub.value}
+                onClick={() => setSubcategoria(TODOS)}
+                aria-pressed={subcategoria === TODOS}
                 className={`${mono.className} border px-3 py-1.5 text-xs uppercase tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
-                  subcategoria === sub.value
+                  subcategoria === TODOS
                     ? 'border-black bg-black text-white'
                     : 'border-black/30 text-black/60 hover:border-black hover:text-black'
                 }`}
               >
-                {sub.label}
+                Todos
               </button>
-            ))}
+              {subcategorias.filter((sub) => sub.value !== 'todos').map((sub) => (
+                <button
+                  key={sub.value}
+                  onClick={() => setSubcategoria(sub.value)}
+                  aria-pressed={subcategoria === sub.value}
+                  className={`${mono.className} border px-3 py-1.5 text-xs uppercase tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+                    subcategoria === sub.value
+                      ? 'border-black bg-black text-white'
+                      : 'border-black/30 text-black/60 hover:border-black hover:text-black'
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              ))}
+            </div>
+            {canScrollLeft && (
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent" />
+            )}
+            {canScrollRight && (
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
+            )}
           </div>
           <select
             value={orden}
             onChange={(e) => setOrden(e.target.value as Orden)}
-            className={`${mono.className} border border-black/30 bg-white px-3 py-2 text-xs uppercase tracking-wide text-black focus:border-black focus:outline-none`}
+            className={`${mono.className} border border-black/30 bg-white px-3 py-2 text-xs uppercase tracking-wide text-black focus:border-black focus:outline-none sm:shrink-0`}
           >
             <option value="recientes">Más recientes</option>
             <option value="precio-asc">Precio: menor a mayor</option>

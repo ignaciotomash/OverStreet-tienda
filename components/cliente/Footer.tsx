@@ -9,7 +9,7 @@ export default function Footer() {
           <div>
             <span className={`${display.className} text-lg`}>OVERSTREET</span>
             <p className={`${body.className} mt-2 max-w-sm text-sm text-black/60`}>
-              Ropa y tecnología al por mayor y menor. Seguinos en redes para ver novedades y hacer tu pedido.
+              Ropa, tecnología y perfumería. Seguime en redes para enterarte novedades y hacer tu pedido.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
