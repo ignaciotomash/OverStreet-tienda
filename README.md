@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OverStreet — Tienda E-Commerce Full-Stack
 
-## Getting Started
+Aplicación web e-commerce en producción desarrollada a medida con **Next.js 16**, **TypeScript**, **Prisma 7** y **PostgreSQL**, desplegada en **Vercel**.
 
-First, run the development server:
+**Demo en producción:** [overstreet-tienda.vercel.app](https://overstreet-tienda.vercel.app)
+
+## Funcionalidades y Rutas
+
+- **Catálogo y detalle de producto:** `/catalogo` y `/producto/[id]` con vistas optimizadas.
+- **Panel de administración:** `/admin` protegido mediante autenticación (Clerk) con soporte de subida de imágenes hacia **Vercel Blob** (`/api/upload`) y conversión de formato HEIC (`heic2any`).
+- **Páginas institucionales:** inicio (`/`), `/sobre-mi` y `/contacto`.
+
+## Stack Técnico
+
+| Capa | Tecnologías |
+|---|---|
+| Frontend & SSR | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 |
+| Backend & Datos | Server Actions, Route Handlers (`/api/upload`), Prisma 7 (`@prisma/adapter-pg`), PostgreSQL |
+| Autenticación | Clerk (`@clerk/nextjs`, `@clerk/localizations`) |
+| Almacenamiento de medios | Vercel Blob (`@vercel/blob`), `heic2any` |
+| Despliegue | Vercel |
+
+## Ejecución Local
+
+Requiere **Node.js 20+** y una base de datos **PostgreSQL**.
+
+```bash
+npm install
+```
+
+Definir las variables de entorno requeridas (incluyendo `DATABASE_URL` y las credenciales de Clerk / Vercel Blob) en `.env` y ejecutar:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts disponibles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Inicia el servidor de desarrollo |
+| `npm run build` | Ejecuta `prisma generate && next build` |
+| `npm run start` | Inicia la aplicación compilada en producción |
+| `npm run lint` | Ejecuta ESLint |
 
-## Learn More
+<details>
+<summary>🇬🇧 English Summary</summary>
 
-To learn more about Next.js, take a look at the following resources:
+Production full-stack e-commerce web application built for a client and deployed at [overstreet-tienda.vercel.app](https://overstreet-tienda.vercel.app).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Prisma 7, PostgreSQL, Clerk authentication (localized), Vercel Blob media storage with HEIC conversion (`heic2any`), deployed on Vercel.
+- **Routes:** Public catalog (`/catalogo`, `/producto/[id]`), institutional pages (`/sobre-mi`, `/contacto`), protected admin dashboard (`/admin`), and upload API route (`/api/upload`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</details>
