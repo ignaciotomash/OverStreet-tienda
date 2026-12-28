@@ -1,8 +1,6 @@
 # OverStreet — Tienda E-Commerce Full-Stack
 
-Aplicación web e-commerce en producción desarrollada a medida con **Next.js 16**, **TypeScript**, **Prisma 7** y **PostgreSQL**, desplegada en **Vercel**.
-
-**Demo en producción:** [overstreet-tienda.vercel.app](https://overstreet-tienda.vercel.app)
+Aplicación web e-commerce full-stack desarrollada a medida con **Next.js 16**, **TypeScript**, **Prisma 7** y **PostgreSQL**, preparada para despliegue en **Vercel**.
 
 ## Funcionalidades y Rutas
 
@@ -48,7 +46,7 @@ Abrir `http://localhost:3000`.
 <details>
 <summary>🇬🇧 English Summary</summary>
 
-Production full-stack e-commerce web application built for a client and deployed at [overstreet-tienda.vercel.app](https://overstreet-tienda.vercel.app).
+Full-stack e-commerce web application built for a client and configured for deployment on Vercel.
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Prisma 7, PostgreSQL, Clerk authentication (localized), Vercel Blob media storage with HEIC conversion (`heic2any`), deployed on Vercel.
 - **Routes:** Public catalog (`/catalogo`, `/producto/[id]`), institutional pages (`/sobre-mi`, `/contacto`), protected admin dashboard (`/admin`), and upload API route (`/api/upload`).
